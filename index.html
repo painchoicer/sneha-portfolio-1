@@ -86,12 +86,23 @@
   </script>
 
   <style>
-    /* Dopamine Light Theme Aesthetics */
+    /* Dopamine Light Theme Aesthetics + Crisp 1080p/HiDPI Rendering */
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
       background-color: #FAF7F2;
       color: #18181B;
-      background-image: radial-gradient(#E2DDD2 1.4px, transparent 1.4px);
+      background-image: radial-gradient(#DED9CE 1.2px, transparent 1.2px);
       background-size: 24px 24px;
+    }
+
+    img {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: high-quality;
     }
 
     /* Top Candy Scroll Progress Bar */
@@ -150,22 +161,19 @@
       transform: translateY(0px) scale(1);
     }
 
-    /* Realistic Polaroid Photo Style with Dynamic Aesthetic Parallax */
+    /* Realistic Polaroid Photo Style (1:1 Native Crispness + Smooth Scroll Motion) */
     .polaroid-frame {
       background: #FFFFFF;
       border: 2.5px solid #18181B;
       box-shadow: 7px 7px 0px 0px #18181B;
       cursor: pointer;
-      transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
       opacity: 0;
-      transform: translateY(45px) rotate(calc(var(--rest-rot, 0deg) * 1.5)) scale(0.92);
-      filter: blur(4px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      transform: translateY(40px) rotate(var(--rest-rot, 0deg));
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
     }
     .polaroid-frame.in-view, #hero .polaroid-frame {
       opacity: 1;
-      filter: blur(0px);
+      filter: none;
     }
     .polaroid-frame:hover {
       box-shadow: 12px 12px 0px 0px #FF3366 !important;
@@ -176,22 +184,22 @@
     .photo-shimmer-sheen {
       position: absolute;
       inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.4) 48%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0.4) 52%, transparent 65%);
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.35) 48%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0.35) 52%, transparent 65%);
       background-size: 250% 250%;
       background-position: 220% 0;
       pointer-events: none;
       z-index: 15;
-      mix-blend-mode: overlay;
-      transition: background-position 1.25s cubic-bezier(0.16, 1, 0.3, 1);
+      mix-blend-mode: soft-light;
+      transition: background-position 1.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .polaroid-frame.sheen-active .photo-shimmer-sheen {
       background-position: -80% 0;
     }
 
-    /* Inner photo zoom transition */
+    /* Inner photo zoom transition (native sharpness at rest) */
     .polaroid-inner-img {
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s ease;
-      will-change: transform;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+      backface-visibility: hidden;
     }
 
     /* Washi tape flutter */
@@ -203,31 +211,28 @@
       transform: scale(1.08) rotate(calc(var(--tape-base-rot, 0deg) + 3.5deg));
     }
 
-    /* Cooling Typography Blur-Lift Reveal */
+    /* Cooling Typography Clean Lift Reveal (Crisp Subpixel Rendering) */
     .cool-heading {
       opacity: 0;
-      transform: translateY(32px);
-      filter: blur(8px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform, filter;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .cool-heading.in-view, #hero .cool-heading {
       opacity: 1;
-      transform: translateY(0);
-      filter: blur(0px);
+      transform: none;
+      filter: none;
     }
 
     /* Cascading Domino Grid Cards */
     .domino-card {
       opacity: 0;
-      transform: translateY(36px) scale(0.96);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
-      transition-delay: calc(var(--stagger-idx, 0) * 110ms);
-      will-change: opacity, transform;
+      transform: translateY(30px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+      transition-delay: calc(var(--stagger-idx, 0) * 90ms);
     }
     .domino-card.in-view {
       opacity: 1;
-      transform: translateY(0px) scale(1);
+      transform: none;
     }
 
     /* Free-Standing 3D Vanellope Canvas (Shreyas Murkute Style) */
@@ -311,7 +316,7 @@
   </header>
 
   <!-- HERO SECTION WITH SNEHA'S REALISTIC BOXING PHOTO -->
-  <section id="hero" class="relative min-h-[92vh] pt-32 pb-16 flex flex-col justify-center items-center px-4 overflow-hidden">
+  <section id="hero" class="relative min-h-[92vh] pt-36 pb-20 flex flex-col justify-center items-center px-4 overflow-hidden">
     
     <!-- Floating Candy Stickers -->
     <div class="absolute top-28 left-4 md:left-12 rotate-[-7deg] hidden sm:block animate-float">
@@ -320,7 +325,7 @@
       </div>
     </div>
     
-    <div class="absolute top-36 right-4 md:right-16 rotate-[6deg] hidden sm:block animate-float" style="animation-delay: 1s;">
+    <div class="absolute top-32 right-4 md:right-16 rotate-[6deg] hidden sm:block animate-float" style="animation-delay: 1s;">
       <div class="pop-shadow bg-dopamine-mint text-black font-space font-bold text-xs uppercase px-4 py-2 rounded-xl flex items-center gap-2">
         <span>🍭</span> Creative Storyteller & PR Lead
       </div>
@@ -329,8 +334,8 @@
     <!-- Main Grid: Headline Left + Sneha's Boxing Photo Right -->
     <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10">
       
-      <!-- Headline & Intro (Col 8) -->
-      <div class="lg:col-span-8 text-center lg:text-left">
+      <!-- Headline & Intro (Col 7) -->
+      <div class="lg:col-span-7 text-center lg:text-left">
         
         <!-- Status Pill -->
         <div class="inline-flex items-center gap-2 bg-white border-2 border-black rounded-full px-4 py-1.5 mb-6 text-xs font-space font-bold text-zinc-800 shadow-[3px_3px_0px_0px_#18181B]">
@@ -368,16 +373,16 @@
 
       </div>
 
-      <!-- Sneha's Boxing Photo (Col 4) -->
-      <div class="lg:col-span-4 flex justify-center lg:justify-end">
-        <div onclick="openLightbox('photo_boxing.png', '🥊 ZERO SHORTCUTS', 'Paid ads buy vanity clicks. Raw grit builds enduring brands. Fighting for 100% organic traction every single round.', 'Galaxy S23 RAW · Gym Fitness Session')" data-rest-rot="3.2" class="polaroid-frame p-3.5 rounded-2xl max-w-[290px] sm:max-w-[320px] relative">
+      <!-- Sneha's Boxing Photo (Col 5) -->
+      <div class="lg:col-span-5 flex justify-center lg:pr-10">
+        <div onclick="openLightbox('photo_boxing.png', '🥊 ZERO SHORTCUTS', 'Paid ads buy vanity clicks. Raw grit builds enduring brands. Fighting for 100% organic traction every single round.', 'Galaxy S23 RAW · Gym Fitness Session')" data-rest-rot="2.8" class="polaroid-frame p-3.5 rounded-2xl w-full max-w-[310px] sm:max-w-[330px] relative">
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-26 h-6 bg-dopamine-pink/85 border border-black rotate-[-2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: -2deg;"></div>
           
-          <div class="h-80 w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
             <div class="photo-shimmer-sheen"></div>
-            <img src="photo_boxing.png" alt="Sneha Raj - Relentless Grit" class="polaroid-inner-img w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
-            <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+            <img src="photo_boxing.png" alt="Sneha Raj - Relentless Grit" class="polaroid-inner-img w-full h-full object-cover object-[center_54%] contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-300">
+            <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
               Click to Expand ↗
             </div>
           </div>
@@ -471,10 +476,10 @@
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-yellow/90 border border-black rotate-[1.5deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 1.5deg;"></div>
 
-          <div class="h-80 w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
             <div class="photo-shimmer-sheen"></div>
-            <img src="photo_eklavya.png" alt="Sneha Raj leading masterclass at Eklavya" class="polaroid-inner-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+            <img src="photo_eklavya.png" alt="Sneha Raj leading masterclass at Eklavya" class="polaroid-inner-img w-full h-full object-cover object-[42%_40%] contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-300">
+            <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
               Click to Expand ↗
             </div>
           </div>
@@ -800,10 +805,10 @@
             <!-- Washi tape sticker -->
             <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-mint/90 border border-black rotate-[2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 2deg;"></div>
 
-            <div class="h-80 w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
               <div class="photo-shimmer-sheen"></div>
-              <img src="photo_omc.png" alt="Sneha Raj on ground at OMC Mine Site" class="polaroid-inner-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+              <img src="photo_omc.png" alt="Sneha Raj on ground at OMC Mine Site" class="polaroid-inner-img w-full h-full object-cover object-[72%_35%] contrast-[1.03] saturate-[1.06] group-hover:scale-[1.03] transition-transform duration-300">
+              <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                 Click to Expand ↗
               </div>
             </div>
@@ -1097,10 +1102,10 @@
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-yellow/90 border border-black rotate-[2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 2deg;"></div>
           
-          <div class="h-84 sm:h-96 w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
             <div class="photo-shimmer-sheen"></div>
-            <img src="photo_camera_front.png" alt="Sneha Raj - Marathon Media Lead with Camera" class="polaroid-inner-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+            <img src="photo_camera_front.png" alt="Sneha Raj - Marathon Media Lead with Camera" class="polaroid-inner-img w-full h-full object-cover object-[center_42%] contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-300">
+            <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
               Click to Expand ↗
             </div>
           </div>
@@ -1123,10 +1128,10 @@
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-pink/85 border border-black rotate-[-1.5deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: -1.5deg;"></div>
           
-          <div class="h-84 sm:h-96 w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
+          <div class="aspect-[3/4] w-full overflow-hidden rounded-xl border-2 border-zinc-900 bg-zinc-100 relative group">
             <div class="photo-shimmer-sheen"></div>
-            <img src="photo_camera_back.png" alt="Sneha Raj shooting live event coverage" class="polaroid-inner-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-            <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur-sm text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+            <img src="photo_camera_back.png" alt="Sneha Raj shooting live event coverage" class="polaroid-inner-img w-full h-full object-cover object-[center_46%] contrast-[1.03] saturate-[1.04] group-hover:scale-[1.03] transition-transform duration-300">
+            <div class="absolute bottom-2 right-2 bg-black/75 text-white text-[10px] font-space font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">
               Click to Expand ↗
             </div>
           </div>
@@ -2270,7 +2275,7 @@
 
       renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
 
       // 4-Point Candy Lighting (illuminates orbiting 3D candies)
       const ambientLight = new THREE.AmbientLight(0xffffff, 1.1);
@@ -2297,6 +2302,10 @@
       textureLoader.load('pookie_ashi.png', (texture) => {
         texture.generateMipmaps = true;
         texture.minFilter = THREE.LinearMipmapLinearFilter;
+        texture.magFilter = THREE.LinearFilter;
+        if (renderer && renderer.capabilities) {
+          texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        }
 
         // Front 3D Character Mesh
         const charGeo = new THREE.PlaneGeometry(1.95, 3.48);
@@ -2610,18 +2619,11 @@
             }, 180);
           }
 
-          // Apply organic continuous parallax float & angular sway if not hovered
+          // Apply organic continuous parallax float & angular sway at crisp 1:1 native scale
           if (!item.element.matches(':hover')) {
-            const floatY = progress * -20;
-            const swayRot = item.restRot + (progress * 1.8) + (smoothScrollVelocity * 0.012);
-            const scale = 0.98 + (1 - Math.min(1, Math.abs(progress))) * 0.02;
-            item.element.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) rotate(${swayRot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-          }
-
-          // Inner image counter-parallax
-          if (item.innerImg && !item.element.matches(':hover')) {
-            const imgShiftY = progress * 14;
-            item.innerImg.style.transform = `scale(1.05) translate3d(0, ${imgShiftY.toFixed(1)}px, 0)`;
+            const floatY = progress * -14;
+            const swayRot = item.restRot + (progress * 1.4) + (smoothScrollVelocity * 0.008);
+            item.element.style.transform = `translate3d(0, ${Math.round(floatY)}px, 0) rotate(${swayRot.toFixed(2)}deg)`;
           }
         } else {
           // If scrolled away (up or down), allow re-triggering for cooling aesthetic re-entry!
