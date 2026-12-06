@@ -91,6 +91,8 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
@@ -98,6 +100,21 @@
       color: #18181B;
       background-image: radial-gradient(#DED9CE 1.2px, transparent 1.2px);
       background-size: 24px 24px;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    @media (max-width: 639px) {
+      @keyframes walkAcrossMobile {
+        0% { right: 8px; transform: scaleX(1); }
+        48% { transform: scaleX(1); }
+        50% { right: calc(100vw - 175px); transform: scaleX(-1); }
+        98% { transform: scaleX(-1); }
+        100% { right: 8px; transform: scaleX(1); }
+      }
+      .walking-mode {
+        animation: walkAcrossMobile 14s ease-in-out infinite !important;
+      }
     }
 
     img {
@@ -274,10 +291,10 @@
   <div id="cursor" class="custom-cursor"></div>
 
   <!-- FLOATING CANDY NAVBAR -->
-  <header class="fixed top-4 left-0 right-0 z-40 flex justify-center px-4">
-    <nav class="bg-white/95 backdrop-blur-md border-2 border-zinc-900 rounded-full px-4 sm:px-5 py-2.5 flex items-center gap-3 sm:gap-6 shadow-[5px_5px_0px_0px_#18181B]">
-      <a href="#hero" class="font-syne text-base sm:text-lg font-black tracking-tight text-zinc-900 flex items-center gap-2 group flex-shrink-0">
-        <span class="w-3 h-3 rounded-full bg-dopamine-mint border border-black animate-ping"></span>
+  <header class="fixed top-3 sm:top-4 left-0 right-0 z-40 flex justify-center px-2.5 sm:px-4">
+    <nav class="bg-white/95 backdrop-blur-md border-2 border-zinc-900 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between sm:justify-start gap-2 sm:gap-6 max-w-full shadow-[4px_4px_0px_0px_#18181B] sm:shadow-[5px_5px_0px_0px_#18181B]">
+      <a href="#hero" class="font-syne text-sm sm:text-lg font-black tracking-tight text-zinc-900 flex items-center gap-1.5 sm:gap-2 group flex-shrink-0">
+        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-dopamine-mint border border-black animate-ping"></span>
         SNEHA RAJ
       </a>
       
@@ -295,19 +312,19 @@
         <span id="milestone-text">0% • Explore</span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <!-- Tactile Dopamine SFX Toggle Button -->
-        <button onclick="toggleSound()" id="nav-sound-btn" class="pop-shadow bg-purple-100 hover:bg-purple-200 text-purple-900 font-space font-bold text-xs uppercase px-2.5 sm:px-3 py-1.5 rounded-full flex items-center gap-1 transition-transform hover:scale-105" title="Toggle Tactile Sound FX">
+        <button onclick="toggleSound()" id="nav-sound-btn" class="pop-shadow bg-purple-100 hover:bg-purple-200 text-purple-900 font-space font-bold text-[11px] sm:text-xs uppercase px-2 sm:px-3 py-1 sm:py-1.5 rounded-full flex items-center gap-1 transition-transform hover:scale-105" title="Toggle Tactile Sound FX">
           <span id="nav-sound-icon">🔊</span>
           <span class="hidden sm:inline">SFX</span>
         </button>
 
         <!-- Direct tested LinkedIn Redirect Button -->
-        <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 hover:bg-blue-700 text-white font-space font-bold text-xs uppercase px-3.5 sm:px-4 py-1.5 rounded-full flex items-center gap-1.5">
+        <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 hover:bg-blue-700 text-white font-space font-bold text-[11px] sm:text-xs uppercase px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5">
           <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">LinkedIn</span> ↗
         </a>
-        <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-dopamine-yellow text-black font-space font-bold text-xs uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 hover:bg-yellow-300">
+        <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-dopamine-yellow text-black font-space font-bold text-[11px] sm:text-xs uppercase px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full flex items-center gap-1 sm:gap-1.5 hover:bg-yellow-300">
           <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
           <span>Resume</span>
         </a>
@@ -316,7 +333,7 @@
   </header>
 
   <!-- HERO SECTION WITH SNEHA'S REALISTIC BOXING PHOTO -->
-  <section id="hero" class="relative min-h-[92vh] pt-36 pb-20 flex flex-col justify-center items-center px-4 overflow-hidden">
+  <section id="hero" class="relative min-h-[92vh] pt-24 sm:pt-36 pb-16 sm:pb-20 flex flex-col justify-center items-center px-4 overflow-hidden">
     
     <!-- Floating Candy Stickers -->
     <div class="absolute top-28 left-4 md:left-12 rotate-[-7deg] hidden sm:block animate-float">
@@ -338,35 +355,36 @@
       <div class="lg:col-span-7 text-center lg:text-left">
         
         <!-- Status Pill -->
-        <div class="inline-flex items-center gap-2 bg-white border-2 border-black rounded-full px-4 py-1.5 mb-6 text-xs font-space font-bold text-zinc-800 shadow-[3px_3px_0px_0px_#18181B]">
-          <span class="w-2.5 h-2.5 rounded-full bg-dopamine-mint border border-black"></span>
-          Communications Associate @ <span class="text-dopamine-pink">Eklavya India Foundation</span> <span class="text-zinc-500 font-normal">· Jul – Dec 2026</span>
+        <div class="inline-flex flex-wrap justify-center items-center gap-x-1.5 gap-y-0.5 bg-white border-2 border-black rounded-full px-3 sm:px-4 py-1.5 mb-5 sm:mb-6 text-[11px] sm:text-xs font-space font-bold text-zinc-800 shadow-[3px_3px_0px_0px_#18181B] max-w-full">
+          <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-dopamine-mint border border-black flex-shrink-0"></span>
+          <span>Communications Associate @ <span class="text-dopamine-pink">Eklavya India Foundation</span></span>
+          <span class="text-zinc-500 font-normal">· Jul – Dec 2026</span>
         </div>
 
         <!-- Giant Display Title -->
-        <h1 class="cool-heading text-5xl sm:text-7xl md:text-8xl font-syne font-black uppercase tracking-tight text-zinc-900 leading-[0.92] mb-6">
+        <h1 class="cool-heading text-[2.45rem] sm:text-7xl md:text-8xl font-syne font-black uppercase tracking-tight text-zinc-900 leading-[0.95] sm:leading-[0.92] mb-5 sm:mb-6">
           STORIES <span class="text-transparent bg-clip-text bg-gradient-to-r from-dopamine-pink via-dopamine-orange to-dopamine-yellow">THAT MOVE</span> PEOPLE.
         </h1>
 
-        <p class="cool-heading text-lg md:text-xl text-zinc-700 font-inter font-medium leading-relaxed mb-8 max-w-2xl" style="transition-delay: 90ms;">
+        <p class="cool-heading text-base sm:text-lg md:text-xl text-zinc-700 font-inter font-medium leading-relaxed mb-7 sm:mb-8 max-w-2xl mx-auto lg:mx-0" style="transition-delay: 90ms;">
           Corporate Communicator, Brand Strategist & Social Media Architect turning complex public policies, grassroots non-profit missions, and corporate CSR initiatives into high-impact organic movements.
         </p>
 
         <!-- CTA Buttons -->
-        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-4">
-          <a href="#eklavya" class="pop-shadow bg-dopamine-yellow hover:bg-yellow-300 text-black font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2">
+        <div class="flex flex-wrap justify-center lg:justify-start items-center gap-3 sm:gap-4">
+          <a href="#eklavya" class="pop-shadow bg-dopamine-yellow hover:bg-yellow-300 text-black font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2">
             <i data-lucide="sparkles" class="w-4 h-4 text-black"></i>
             Explore Verified Growth
           </a>
-          <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 hover:bg-blue-700 text-white font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2">
+          <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 hover:bg-blue-700 text-white font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2">
             <i data-lucide="linkedin" class="w-4 h-4"></i>
             Connect on LinkedIn ↗
           </a>
-          <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-white hover:bg-zinc-100 text-black font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2">
+          <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-white hover:bg-zinc-100 text-black font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2">
             <i data-lucide="file-text" class="w-4 h-4 text-dopamine-pink"></i>
             Resume (PDF) ↗
           </a>
-          <button onclick="triggerPookieDance()" class="pop-shadow bg-dopamine-pink hover:bg-pink-600 text-white font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2">
+          <button onclick="triggerPookieDance()" class="pop-shadow bg-dopamine-pink hover:bg-pink-600 text-white font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2">
             <span>🍭</span> Watch Pookie Ashi Dance!
           </button>
         </div>
@@ -374,8 +392,8 @@
       </div>
 
       <!-- Sneha's Boxing Photo (Col 5) -->
-      <div class="lg:col-span-5 flex justify-center lg:pr-10">
-        <div onclick="openLightbox('photo_boxing.png', '🥊 ZERO SHORTCUTS', 'Paid ads buy vanity clicks. Raw grit builds enduring brands. Fighting for 100% organic traction every single round.', 'Galaxy S23 RAW · Gym Fitness Session')" data-rest-rot="2.8" class="polaroid-frame p-3.5 rounded-2xl w-full max-w-[310px] sm:max-w-[330px] relative">
+      <div class="lg:col-span-5 flex justify-center lg:pr-10 mt-2 lg:mt-0">
+        <div onclick="openLightbox('photo_boxing.png', '🥊 ZERO SHORTCUTS', 'Paid ads buy vanity clicks. Raw grit builds enduring brands. Fighting for 100% organic traction every single round.', 'Galaxy S23 RAW · Gym Fitness Session')" data-rest-rot="2.8" class="polaroid-frame p-3 sm:p-3.5 rounded-2xl w-full max-w-[290px] sm:max-w-[330px] relative">
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-26 h-6 bg-dopamine-pink/85 border border-black rotate-[-2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: -2deg;"></div>
           
@@ -433,7 +451,7 @@
         <div class="inline-flex items-center gap-1.5 pop-shadow bg-dopamine-pink text-white text-xs font-space font-bold px-3 py-1 rounded-lg uppercase mb-3">
           <span>✓</span> Full-Time Communications Associate · Jul 2026 – Dec 2026
         </div>
-        <h2 class="cool-heading text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
+        <h2 class="cool-heading text-[1.8rem] leading-[1.06] sm:text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
           Eklavya India Foundation
         </h2>
         <p class="cool-heading text-zinc-600 font-space text-base mt-2 mb-4" style="transition-delay: 90ms;">
@@ -472,7 +490,7 @@
       
       <!-- Sneha's Eklavya Masterclass Photo (Col 4) -->
       <div class="lg:col-span-4 flex justify-center">
-        <div onclick="openLightbox('photo_eklavya.png', '🎤 MASTERCLASS LEAD', 'Who decides what you see? Training 100+ grassroots minds to dismantle algorithmic bias and command public narratives.', 'Eklavya India Foundation · Residential Bootcamp, Nagpur')" data-rest-rot="-2.8" class="polaroid-frame p-3.5 rounded-2xl w-full max-w-[340px] relative">
+        <div onclick="openLightbox('photo_eklavya.png', '🎤 MASTERCLASS LEAD', 'Who decides what you see? Training 100+ grassroots minds to dismantle algorithmic bias and command public narratives.', 'Eklavya India Foundation · Residential Bootcamp, Nagpur')" data-rest-rot="-2.8" class="polaroid-frame p-3 sm:p-3.5 rounded-2xl w-full max-w-[295px] sm:max-w-[340px] relative">
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-yellow/90 border border-black rotate-[1.5deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 1.5deg;"></div>
 
@@ -500,26 +518,26 @@
       </div>
 
       <!-- 3-Platform Interactive Card (Col 8) -->
-      <div class="lg:col-span-8 pop-card rounded-2xl p-6 md:p-8">
+      <div class="lg:col-span-8 pop-card rounded-2xl p-4 sm:p-6 md:p-8">
         
         <!-- Platform Selector Tabs -->
-        <div class="flex flex-wrap gap-3 mb-8 border-b-2 border-zinc-200 pb-5">
-          <button onclick="switchPlatform('linkedin')" id="tab-btn-linkedin" class="platform-tab-btn pop-shadow bg-dopamine-yellow text-black font-space font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
+        <div class="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8 border-b-2 border-zinc-200 pb-4 sm:pb-5">
+          <button onclick="switchPlatform('linkedin')" id="tab-btn-linkedin" class="platform-tab-btn pop-shadow bg-dopamine-yellow text-black font-space font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1.5 sm:gap-2">
             <i data-lucide="linkedin" class="w-4 h-4 text-blue-600"></i>
             LinkedIn Analytics
-            <span class="bg-black text-white text-xs px-2 py-0.5 rounded-full">32,953+</span>
+            <span class="bg-black text-white text-[11px] sm:text-xs px-2 py-0.5 rounded-full">32,953+</span>
           </button>
 
-          <button onclick="switchPlatform('instagram')" id="tab-btn-instagram" class="platform-tab-btn pop-shadow bg-white text-zinc-700 font-space font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
+          <button onclick="switchPlatform('instagram')" id="tab-btn-instagram" class="platform-tab-btn pop-shadow bg-white text-zinc-700 font-space font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1.5 sm:gap-2">
             <i data-lucide="instagram" class="w-4 h-4 text-pink-600"></i>
             Instagram Performance
-            <span class="bg-pink-100 text-pink-700 text-xs px-2 py-0.5 rounded-full">+42% (1.02M+)</span>
+            <span class="bg-pink-100 text-pink-700 text-[11px] sm:text-xs px-2 py-0.5 rounded-full">+42% (1.02M+)</span>
           </button>
 
-          <button onclick="switchPlatform('facebook')" id="tab-btn-facebook" class="platform-tab-btn pop-shadow bg-white text-zinc-700 font-space font-bold text-sm px-5 py-2.5 rounded-full flex items-center gap-2">
+          <button onclick="switchPlatform('facebook')" id="tab-btn-facebook" class="platform-tab-btn pop-shadow bg-white text-zinc-700 font-space font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full flex items-center gap-1.5 sm:gap-2">
             <i data-lucide="facebook" class="w-4 h-4 text-blue-500"></i>
             Facebook & Operations
-            <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full">181+ Assets</span>
+            <span class="bg-blue-100 text-blue-700 text-[11px] sm:text-xs px-2 py-0.5 rounded-full">181+ Assets</span>
           </button>
         </div>
 
@@ -661,7 +679,7 @@
     <!-- ========================================================================= -->
     <!-- VERIFIED TENURE ARCHIVE & MULTI-CHANNEL ORGANIC TRAJECTORY (JUL–DEC 2026) -->
     <!-- ========================================================================= -->
-    <div class="pop-card rounded-2xl p-6 md:p-8 mt-10 border-2 border-black bg-white">
+    <div class="pop-card rounded-2xl p-4 sm:p-6 md:p-8 mt-10 border-2 border-black bg-white">
       
       <!-- Card Header: Title + Tenure Completion Badge + Period Switcher -->
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-5 border-b-2 border-zinc-200">
@@ -674,7 +692,7 @@
               ✓ Handover Completed · Dec 2026
             </span>
           </div>
-          <h3 class="text-2xl md:text-3xl font-syne font-black text-zinc-900">
+          <h3 class="text-xl sm:text-2xl md:text-3xl font-syne font-black text-zinc-900 leading-tight">
             Verified Tenure Impact & Growth Trajectory
           </h3>
           <p class="text-xs md:text-sm font-space text-zinc-600 mt-1">
@@ -683,11 +701,11 @@
         </div>
 
         <!-- Report Period Switcher & Chart Metric Toggles -->
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
           <!-- Period Dropdown Selector -->
-          <div class="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#18181B]">
-            <span class="text-xs font-space font-bold text-zinc-800">Report:</span>
-            <select id="monthly-analytics-select" onchange="updateEklavyaMonthlyDashboard(this.value)" class="bg-white border-2 border-black rounded-lg px-3 py-1 text-xs font-space font-bold text-zinc-900 cursor-pointer focus:outline-none">
+          <div class="flex items-center gap-2 bg-amber-50 px-2.5 sm:px-3 py-1.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#18181B] w-full sm:w-auto max-w-full min-w-0">
+            <span class="text-xs font-space font-bold text-zinc-800 flex-shrink-0">Report:</span>
+            <select id="monthly-analytics-select" onchange="updateEklavyaMonthlyDashboard(this.value)" class="bg-white border-2 border-black rounded-lg px-2 sm:px-3 py-1 text-xs font-space font-bold text-zinc-900 cursor-pointer focus:outline-none min-w-0 flex-1 sm:flex-initial truncate">
               <option value="Tenure Overview" selected>Jul–Dec 2026 (Tenure Finale)</option>
               <option value="Sep 2026">Sep 2026 (1.11M+ Peak Report)</option>
               <option value="Aug 2026">Aug 2026 (812K+ Report)</option>
@@ -696,13 +714,13 @@
           </div>
 
           <!-- Stylized Tenure Finale Chip -->
-          <div class="bg-dopamine-yellow text-black font-space font-bold text-xs px-3.5 py-2 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#18181B] flex items-center gap-1.5">
+          <div class="bg-dopamine-yellow text-black font-space font-bold text-xs px-3 sm:px-3.5 py-2 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#18181B] flex items-center gap-1.5">
             <span>🍭</span>
             <span>₹0 Paid Spend</span>
           </div>
 
           <!-- Chart Dataset Buttons -->
-          <div class="flex items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-300">
+          <div class="flex flex-wrap items-center gap-1 bg-zinc-100 p-1 rounded-xl border border-zinc-300 max-w-full">
             <button onclick="switchChartDataset('combined')" id="chart-btn-combined" class="chart-tab-btn px-3 py-1 rounded-lg text-xs font-space font-bold bg-dopamine-yellow text-black border border-black shadow-[1px_1px_0px_0px_#18181B]">
               Aug vs Sep Surge
             </button>
@@ -781,7 +799,7 @@
           <div class="inline-block pop-shadow bg-dopamine-mint text-black text-xs font-space font-bold px-3 py-1 rounded-lg uppercase mb-3">
             Corporate PR & CSR Media Internship
           </div>
-          <h2 class="cool-heading text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
+          <h2 class="cool-heading text-[1.75rem] leading-[1.06] sm:text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
             Odisha Mining Corporation
           </h2>
           <p class="cool-heading text-zinc-600 font-space text-base mt-2" style="transition-delay: 90ms;">
@@ -801,7 +819,7 @@
         
         <!-- Sneha's Mine Site Photo (Col 4) -->
         <div class="lg:col-span-4 flex justify-center">
-          <div onclick="openLightbox('photo_omc.png', '⛏️ BOOTS ON THE GROUND', 'Real communicators don’t stay in air-conditioned offices. Translating raw grassroots CSR into authentic digital movements.', 'Odisha Mining Corporation · Sukinda Chromite Mines')" data-rest-rot="-2.4" class="polaroid-frame p-3.5 rounded-2xl w-full max-w-[340px] relative">
+          <div onclick="openLightbox('photo_omc.png', '⛏️ BOOTS ON THE GROUND', 'Real communicators don’t stay in air-conditioned offices. Translating raw grassroots CSR into authentic digital movements.', 'Odisha Mining Corporation · Sukinda Chromite Mines')" data-rest-rot="-2.4" class="polaroid-frame p-3 sm:p-3.5 rounded-2xl w-full max-w-[295px] sm:max-w-[340px] relative">
             <!-- Washi tape sticker -->
             <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-mint/90 border border-black rotate-[2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 2deg;"></div>
 
@@ -917,16 +935,16 @@
       </div>
 
       <!-- OMC NEWSLETTER EDITORIAL FEATURE BANNER -->
-      <div class="pop-card rounded-2xl p-6 md:p-8 bg-gradient-to-r from-amber-50 via-orange-50 to-pink-50 flex flex-col lg:flex-row items-center justify-between gap-6">
-        <div class="flex items-start gap-5">
-          <div class="w-16 h-16 rounded-2xl bg-dopamine-yellow border-2 border-black flex items-center justify-center flex-shrink-0 text-black shadow-[3px_3px_0px_0px_#18181B]">
-            <i data-lucide="book-open" class="w-8 h-8"></i>
+      <div class="pop-card rounded-2xl p-4 sm:p-6 md:p-8 bg-gradient-to-r from-amber-50 via-orange-50 to-pink-50 flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6">
+        <div class="flex flex-col sm:flex-row items-start gap-3.5 sm:gap-5 w-full">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-dopamine-yellow border-2 border-black flex items-center justify-center flex-shrink-0 text-black shadow-[3px_3px_0px_0px_#18181B]">
+            <i data-lucide="book-open" class="w-6 h-6 sm:w-8 sm:h-8"></i>
           </div>
           <div>
             <span class="text-xs font-space text-orange-700 font-bold uppercase tracking-wider block mb-1">
               Editorial Writing & Content Compilation
             </span>
-            <h3 class="text-2xl md:text-3xl font-syne font-black text-zinc-900 mb-2">
+            <h3 class="text-xl sm:text-2xl md:text-3xl font-syne font-black text-zinc-900 mb-2 leading-tight">
               Official OMC Corporate Monthly Newsletter (May Edition)
             </h3>
             <p class="text-zinc-700 font-inter text-sm max-w-2xl leading-relaxed">
@@ -952,7 +970,7 @@
       <div class="inline-block pop-shadow bg-dopamine-yellow text-black text-xs font-space font-bold px-3 py-1 rounded-lg uppercase mb-3">
         Proven Impact Records
       </div>
-      <h2 class="cool-heading text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
+      <h2 class="cool-heading text-[1.75rem] leading-[1.06] sm:text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
         Campaigns & Field Leadership
       </h2>
       <p class="cool-heading text-zinc-600 font-space text-base mt-2" style="transition-delay: 90ms;">
@@ -1076,13 +1094,13 @@
     </div>
 
     <!-- DYNAMIC ON-GROUND EVENT MEDIA PHOTO GALLERY (TATA STEEL & FIELDWORK) -->
-    <div class="mt-14 bg-white pop-card rounded-3xl p-6 md:p-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b-2 border-zinc-200 pb-5">
+    <div class="mt-14 bg-white pop-card rounded-3xl p-4 sm:p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4 border-b-2 border-zinc-200 pb-4 sm:pb-5">
         <div>
-          <span class="pop-shadow bg-dopamine-pink text-white text-xs font-space font-bold px-3 py-1 rounded-lg uppercase inline-block mb-2">
+          <span class="pop-shadow bg-dopamine-pink text-white text-[11px] sm:text-xs font-space font-bold px-3 py-1 rounded-lg uppercase inline-block mb-2">
             On-Ground Media Dispatch · Tata Steel Marathon
           </span>
-          <h3 class="cool-heading text-2xl md:text-4xl font-syne font-black text-zinc-900 uppercase tracking-tight">
+          <h3 class="cool-heading text-xl sm:text-2xl md:text-4xl font-syne font-black text-zinc-900 uppercase tracking-tight leading-tight">
             Behind The Lens: Framing The Live Narrative
           </h3>
           <p class="cool-heading text-zinc-600 font-space text-sm mt-1" style="transition-delay: 90ms;">
@@ -1098,7 +1116,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center justify-items-center">
         
         <!-- Photo 1: Front Smile Winking with Camera -->
-        <div onclick="openLightbox('photo_camera_front.png', '📸 MEDIA LEAD IN ACTION', 'Behind the lens. Capturing the sweat, grit, and spirit of 5,300+ runners on the ground.', 'Tata Steel Kapilash Half Marathon · Field Dispatch')" data-rest-rot="-3.2" class="polaroid-frame p-4 rounded-2xl w-full max-w-[360px] relative">
+        <div onclick="openLightbox('photo_camera_front.png', '📸 MEDIA LEAD IN ACTION', 'Behind the lens. Capturing the sweat, grit, and spirit of 5,300+ runners on the ground.', 'Tata Steel Kapilash Half Marathon · Field Dispatch')" data-rest-rot="-3.2" class="polaroid-frame p-3 sm:p-4 rounded-2xl w-full max-w-[295px] sm:max-w-[360px] relative">
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-yellow/90 border border-black rotate-[2deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: 2deg;"></div>
           
@@ -1124,7 +1142,7 @@
         </div>
 
         <!-- Photo 2: Back Aiming Camera -->
-        <div onclick="openLightbox('photo_camera_back.png', '🎯 THE STORYTELLER’S EYE', 'Great brand campaigns aren’t created from behind a desk. Framing the narrative in real time.', 'Tata Steel Kapilash Half Marathon · Event Photography')" data-rest-rot="3.2" class="polaroid-frame p-4 rounded-2xl w-full max-w-[360px] relative">
+        <div onclick="openLightbox('photo_camera_back.png', '🎯 THE STORYTELLER’S EYE', 'Great brand campaigns aren’t created from behind a desk. Framing the narrative in real time.', 'Tata Steel Kapilash Half Marathon · Event Photography')" data-rest-rot="3.2" class="polaroid-frame p-3 sm:p-4 rounded-2xl w-full max-w-[295px] sm:max-w-[360px] relative">
           <!-- Washi tape sticker -->
           <div class="washi-tape absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-6 bg-dopamine-pink/85 border border-black rotate-[-1.5deg] rounded-sm shadow-sm z-20" style="--tape-base-rot: -1.5deg;"></div>
           
@@ -1191,7 +1209,7 @@
           <div class="inline-block pop-shadow bg-dopamine-purple text-white text-xs font-space font-bold px-3 py-1 rounded-lg uppercase mb-3">
             Canva Portfolio Showcase
           </div>
-          <h2 class="cool-heading text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
+          <h2 class="cool-heading text-[1.9rem] leading-[1.06] sm:text-4xl md:text-6xl font-syne font-black text-zinc-900 tracking-tight uppercase">
             The Creative Vault
           </h2>
           <p class="cool-heading text-zinc-600 font-space text-base mt-2" style="transition-delay: 90ms;">
@@ -1387,43 +1405,43 @@
   </section>
 
   <!-- SECTION: CONTACT & CONNECT -->
-  <section id="contact" class="py-24 px-4 bg-dopamine-yellow border-t-2 border-black">
+  <section id="contact" class="py-16 sm:py-24 pb-36 sm:pb-24 px-4 bg-dopamine-yellow border-t-2 border-black">
     <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-block pop-shadow bg-black text-white text-xs font-space font-bold px-4 py-1.5 rounded-full uppercase mb-4">
+      <div class="inline-block pop-shadow bg-black text-white text-[11px] sm:text-xs font-space font-bold px-3.5 sm:px-4 py-1.5 rounded-full uppercase mb-4 max-w-full">
         Open for Full-Time Roles & Brand Consulting
       </div>
-      <h2 class="cool-heading text-5xl md:text-7xl font-syne font-black uppercase tracking-tight text-zinc-900 mb-6">
+      <h2 class="cool-heading text-[2rem] leading-[1.04] sm:text-5xl md:text-7xl font-syne font-black uppercase tracking-tight text-zinc-900 mb-5 sm:mb-6">
         Let’s Build Impact Together.
       </h2>
-      <p class="cool-heading text-lg md:text-xl font-space font-medium text-zinc-800 max-w-xl mx-auto mb-10" style="transition-delay: 90ms;">
+      <p class="cool-heading text-base sm:text-lg md:text-xl font-space font-medium text-zinc-800 max-w-xl mx-auto mb-8 sm:mb-10" style="transition-delay: 90ms;">
         Looking for a Corporate Communicator, PR Specialist, or Communications Associate who drives authentic organic growth? Let's connect.
       </p>
 
-      <div class="flex flex-wrap justify-center items-center gap-4">
-        <a href="mailto:Sneha.ashi3003@gmail.com" class="pop-shadow bg-black text-white font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2 hover:bg-zinc-800">
-          <i data-lucide="mail" class="w-4 h-4 text-dopamine-yellow"></i>
-          Sneha.ashi3003@gmail.com
+      <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4">
+        <a href="mailto:Sneha.ashi3003@gmail.com" class="pop-shadow bg-black text-white font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2 hover:bg-zinc-800 max-w-full">
+          <i data-lucide="mail" class="w-4 h-4 text-dopamine-yellow flex-shrink-0"></i>
+          <span class="truncate">Sneha.ashi3003@gmail.com</span>
         </a>
 
-        <a href="https://wa.me/916205066604?text=Hi%20Sneha,%20saw%20your%20portfolio!" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-white text-black font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2 hover:bg-emerald-100">
+        <a href="https://wa.me/916205066604?text=Hi%20Sneha,%20saw%20your%20portfolio!" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-white text-black font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2 hover:bg-emerald-100">
           <i data-lucide="phone" class="w-4 h-4 text-emerald-600"></i>
           +91 6205066604 (WhatsApp)
         </a>
 
         <!-- Instagram direct button -->
-        <a href="https://www.instagram.com/sneharaj3003" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2 hover:opacity-90">
+        <a href="https://www.instagram.com/sneharaj3003" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2 hover:opacity-90">
           <i data-lucide="instagram" class="w-4 h-4"></i>
           Instagram @sneharaj3003 ↗
         </a>
 
         <!-- Working verified LinkedIn link -->
-        <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 text-white font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2 hover:bg-blue-700">
+        <a href="https://www.linkedin.com/in/sneha-raj3003/" target="_blank" rel="noopener noreferrer" class="pop-shadow bg-blue-600 text-white font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2 hover:bg-blue-700">
           <i data-lucide="linkedin" class="w-4 h-4"></i>
           LinkedIn Profile ↗
         </a>
 
         <!-- Download Resume Button -->
-        <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-dopamine-yellow text-black font-space font-bold text-sm px-6 py-3.5 rounded-full flex items-center gap-2 hover:bg-yellow-300">
+        <a href="Sneha_Raj_Resume.pdf" target="_blank" download="Sneha_Raj_Resume.pdf" class="pop-shadow bg-dopamine-yellow text-black font-space font-bold text-xs sm:text-sm px-5 sm:px-6 py-3 sm:py-3.5 rounded-full flex items-center gap-2 hover:bg-yellow-300">
           <i data-lucide="file-text" class="w-4 h-4 text-black"></i>
           Download Resume (PDF) ↗
         </a>
@@ -1439,52 +1457,55 @@
   <!-- ========================================================================= -->
   <!-- POOKIE ASHI: 3D DANCING & INTERACTIVE BOT (SHREYAS STYLE)                  -->
   <!-- ========================================================================= -->
-  <div id="vanellope-widget" class="fixed bottom-0 right-4 sm:right-8 z-50 flex flex-col items-end pointer-events-none select-none">
+  <div id="vanellope-widget" class="fixed bottom-1.5 right-2 sm:bottom-0 sm:right-8 z-50 flex flex-col items-end pointer-events-none select-none max-w-[calc(100vw-16px)]">
     
-    <!-- Dynamic Scroll-Reactive Mood Pill -->
-    <div id="pookie-mood-pill" class="mb-1.5 pointer-events-auto bg-amber-100 text-zinc-900 border-2 border-black pop-shadow rounded-full px-3 py-1 text-[11px] font-space font-bold flex items-center gap-1.5 transition-all mood-pulse shadow-[2px_2px_0px_0px_#18181B]" title="Pookie Ashi's Live Scroll State">
-      <span id="pookie-mood-icon">🍭</span>
-      <span id="pookie-mood-text">Syncing with scroll...</span>
+    <!-- Dynamic Scroll-Reactive Mood Pill + Mobile Minimize -->
+    <div class="flex items-center gap-1.5 mb-1 sm:mb-1.5">
+      <div id="pookie-mood-pill" class="pointer-events-auto bg-amber-100 text-zinc-900 border-2 border-black pop-shadow rounded-full px-2.5 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-space font-bold flex items-center gap-1 sm:gap-1.5 transition-all mood-pulse shadow-[2px_2px_0px_0px_#18181B] max-w-[165px] sm:max-w-none truncate" title="Pookie Ashi's Live Scroll State">
+        <span id="pookie-mood-icon">🍭</span>
+        <span id="pookie-mood-text" class="truncate">Syncing with scroll...</span>
+      </div>
+      <button onclick="document.getElementById('pookie-dock-row').classList.toggle('hidden'); document.getElementById('vanellope-bubble').classList.toggle('hidden'); this.innerText = document.getElementById('pookie-dock-row').classList.contains('hidden') ? '🍭' : '−';" title="Minimize / Restore Pookie" class="sm:hidden pointer-events-auto bg-white border-2 border-black rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-[1.5px_1.5px_0px_0px_#18181B]">−</button>
     </div>
 
     <!-- Floating Speech Bubble above Pookie Ashi -->
-    <div id="vanellope-bubble" class="mb-1 pointer-events-auto bg-white pop-shadow rounded-2xl rounded-br-none px-4 py-2 max-w-[280px] text-xs font-space font-bold text-zinc-900 animate-float cursor-pointer transition-all duration-300" onclick="toggleVanellopeChat()">
+    <div id="vanellope-bubble" class="mb-1 pointer-events-auto bg-white pop-shadow rounded-2xl rounded-br-none px-2.5 sm:px-4 py-1 sm:py-2 max-w-[172px] sm:max-w-[280px] text-[10px] sm:text-xs font-space font-bold text-zinc-900 animate-float cursor-pointer transition-all duration-300 leading-snug" onclick="toggleVanellopeChat()">
       <span id="bubble-text">Hey! Click me to dance or chat with Pookie Ashi! 🍭</span>
     </div>
 
     <!-- 3D Controls Pill + Free Standing 3D Canvas Stage -->
-    <div class="flex items-end gap-2">
+    <div id="pookie-dock-row" class="flex items-end gap-1 sm:gap-2">
       
       <!-- Interactive 3D Control Dock -->
-      <div class="pointer-events-auto mb-6 flex flex-col gap-1.5 bg-white pop-shadow p-2 rounded-2xl">
-        <button onclick="triggerPookieDance()" title="Dance Groove!" class="pop-shadow bg-dopamine-yellow hover:bg-yellow-300 text-black px-3 py-1.5 rounded-xl text-xs font-space font-bold flex items-center gap-1.5">
-          <span>💃</span> Dance
+      <div class="pointer-events-auto mb-1 sm:mb-6 grid grid-cols-2 sm:flex sm:flex-col gap-1 sm:gap-1.5 bg-white pop-shadow p-1 sm:p-2 rounded-xl sm:rounded-2xl">
+        <button onclick="triggerPookieDance()" title="Dance Groove!" class="pop-shadow bg-dopamine-yellow hover:bg-yellow-300 text-black px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-space font-bold flex items-center justify-center sm:justify-start gap-1.5">
+          <span>💃</span> <span class="hidden sm:inline">Dance</span>
         </button>
-        <button onclick="trigger3DSpin()" title="360° Spin!" class="pop-shadow bg-dopamine-mint hover:bg-teal-300 text-black px-3 py-1.5 rounded-xl text-xs font-space font-bold flex items-center gap-1.5">
-          <span>🌀</span> 360° Spin
+        <button onclick="trigger3DSpin()" title="360° Spin!" class="pop-shadow bg-dopamine-mint hover:bg-teal-300 text-black px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-space font-bold flex items-center justify-center sm:justify-start gap-1.5">
+          <span>🌀</span> <span class="hidden sm:inline">360° Spin</span>
         </button>
-        <button onclick="toggleWalkAcross()" title="Walk across the screen!" class="pop-shadow bg-dopamine-pink hover:bg-pink-600 text-white px-3 py-1.5 rounded-xl text-xs font-space font-bold flex items-center gap-1.5">
-          <span>🚶</span> Walk
+        <button onclick="toggleWalkAcross()" title="Walk across the screen!" class="pop-shadow bg-dopamine-pink hover:bg-pink-600 text-white px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-space font-bold flex items-center justify-center sm:justify-start gap-1.5">
+          <span>🚶</span> <span class="hidden sm:inline">Walk</span>
         </button>
-        <button onclick="toggleSound()" id="sound-btn" title="Toggle Sound FX" class="pop-shadow bg-purple-100 hover:bg-purple-200 text-purple-900 px-3 py-1.5 rounded-xl text-[11px] font-space font-bold flex items-center gap-1.5">
-          <span id="sound-icon">🔊</span> SFX
+        <button onclick="toggleSound()" id="sound-btn" title="Toggle Sound FX" class="pop-shadow bg-purple-100 hover:bg-purple-200 text-purple-900 px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] font-space font-bold flex items-center justify-center sm:justify-start gap-1.5">
+          <span id="sound-icon">🔊</span> <span class="hidden sm:inline">SFX</span>
         </button>
       </div>
 
       <!-- Free-Standing 3D Character Canvas (NO BOX BORDER - SHREYAS STYLE) -->
-      <div id="vanellope-3d-stage" onclick="handleCharacterClick()" class="pointer-events-auto relative w-56 h-72 sm:w-64 sm:h-88 cursor-pointer">
+      <div id="vanellope-3d-stage" onclick="handleCharacterClick()" class="pointer-events-auto relative w-20 h-28 sm:w-64 sm:h-88 cursor-pointer">
         <!-- Three.js Canvas Element -->
         <canvas id="vanellope-3d-canvas" class="w-full h-full block"></canvas>
         
         <!-- Live status ping -->
-        <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full bg-dopamine-mint border-2 border-black animate-ping pointer-events-none"></span>
-        <span class="absolute top-4 right-4 w-3.5 h-3.5 rounded-full bg-dopamine-mint border-2 border-black pointer-events-none"></span>
+        <span class="hidden sm:block absolute top-4 right-4 w-3.5 h-3.5 rounded-full bg-dopamine-mint border-2 border-black animate-ping pointer-events-none"></span>
+        <span class="hidden sm:block absolute top-4 right-4 w-3.5 h-3.5 rounded-full bg-dopamine-mint border-2 border-black pointer-events-none"></span>
       </div>
 
     </div>
 
     <!-- Interactive Chat Drawer Modal -->
-    <div id="vanellope-chat" class="hidden pointer-events-auto mb-4 w-[92vw] sm:w-[420px] bg-white pop-card rounded-2xl overflow-hidden flex flex-col z-50">
+    <div id="vanellope-chat" class="hidden pointer-events-auto mb-2 sm:mb-4 w-[calc(100vw-20px)] sm:w-[420px] max-w-[420px] bg-white pop-card rounded-2xl overflow-hidden flex flex-col z-50">
       
       <!-- Drawer Header (Candy Pookie Ashi Theme) -->
       <div class="bg-gradient-to-r from-dopamine-mint via-teal-300 to-dopamine-yellow p-4 border-b-2 border-black flex items-center justify-between">
@@ -2040,14 +2061,16 @@
       if (!canvas) return;
 
       const ctx = canvas.getContext('2d');
+      const isMobile = window.innerWidth < 640;
+      const compactFmt = (val) => val >= 1000000 ? (val / 1000000).toFixed(1) + 'M' : (val >= 1000 ? (val / 1000).toFixed(0) + 'K' : val);
 
       const chartConfigs = {
         combined: {
           type: 'bar',
-          labels: ['Aug 2026 (Verified)', 'Sep 2026 (Peak Verified)'],
+          labels: isMobile ? ['Aug 2026', 'Sep 2026 (Peak)'] : ['Aug 2026 (Verified)', 'Sep 2026 (Peak Verified)'],
           datasets: [
             {
-              label: 'Combined Views & Impressions (IG + LI)',
+              label: isMobile ? 'Views & Impressions' : 'Combined Views & Impressions (IG + LI)',
               data: [812154, 1114234],
               backgroundColor: ['#FBBF24', '#FF3366'],
               borderColor: '#18181B',
@@ -2056,7 +2079,7 @@
               yAxisID: 'y'
             },
             {
-              label: 'Instagram Interactions',
+              label: isMobile ? 'IG Interactions' : 'Instagram Interactions',
               data: [37400, 61000],
               backgroundColor: ['#2DD4BF', '#A855F7'],
               borderColor: '#18181B',
@@ -2066,26 +2089,34 @@
             }
           ],
           scales: {
-            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold' }, color: '#18181B' } },
+            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 }, color: '#18181B', maxRotation: 0 } },
             y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: 'Views & Impressions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#18181B' },
+              title: { display: !isMobile, text: 'Views & Impressions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#18181B' },
               grid: { color: 'rgba(0,0,0,0.06)' },
-              ticks: { font: { family: 'Space Grotesk', weight: 'bold' }, color: '#3F3F46' }
+              ticks: {
+                font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 },
+                color: '#3F3F46',
+                callback: isMobile ? compactFmt : (v) => v.toLocaleString()
+              }
             },
             y1: {
               type: 'linear',
               position: 'right',
-              title: { display: true, text: 'IG Interactions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#7E22CE' },
+              title: { display: !isMobile, text: 'IG Interactions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#7E22CE' },
               grid: { drawOnChartArea: false },
-              ticks: { font: { family: 'Space Grotesk', weight: 'bold' }, color: '#7E22CE' }
+              ticks: {
+                font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 },
+                color: '#7E22CE',
+                callback: isMobile ? compactFmt : (v) => v.toLocaleString()
+              }
             }
           }
         },
         instagram: {
           type: 'bar',
-          labels: ['Posts (incl. 4.2L Viral)', 'Reels (Marathi 63.1K / Study Abroad)', 'Stories (Daily Field Updates)'],
+          labels: isMobile ? ['Posts (4.2L)', 'Reels (63.1K)', 'Stories'] : ['Posts (incl. 4.2L Viral)', 'Reels (Marathi 63.1K / Study Abroad)', 'Stories (Daily Field Updates)'],
           datasets: [
             {
               label: 'Sep 2026 Views by Format',
@@ -2107,26 +2138,26 @@
             }
           ],
           scales: {
-            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#18181B' } },
+            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 }, color: '#18181B', maxRotation: 0 } },
             y: {
               type: 'linear',
               position: 'left',
-              title: { display: true, text: 'Views', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#DB2777' },
+              title: { display: !isMobile, text: 'Views', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#DB2777' },
               grid: { color: 'rgba(0,0,0,0.06)' },
-              ticks: { font: { family: 'Space Grotesk', weight: 'bold' }, color: '#3F3F46' }
+              ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 }, color: '#3F3F46', callback: isMobile ? compactFmt : (v) => v.toLocaleString() }
             },
             y1: {
               type: 'linear',
               position: 'right',
-              title: { display: true, text: 'Interactions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#7C3AED' },
+              title: { display: !isMobile, text: 'Interactions', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#7C3AED' },
               grid: { drawOnChartArea: false },
-              ticks: { font: { family: 'Space Grotesk', weight: 'bold' }, color: '#7C3AED' }
+              ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 }, color: '#7C3AED', callback: isMobile ? compactFmt : (v) => v.toLocaleString() }
             }
           }
         },
         linkedin: {
           type: 'bar',
-          labels: ['Aug 2026 Avg ER', 'Sep 2026 Avg ER (39 Posts)', 'PG Bootcamp "Meet the Mentors"'],
+          labels: isMobile ? ['Aug ER', 'Sep ER', 'Mentors ER'] : ['Aug 2026 Avg ER', 'Sep 2026 Avg ER (39 Posts)', 'PG Bootcamp "Meet the Mentors"'],
           datasets: [
             {
               label: 'LinkedIn Engagement Rate (%)',
@@ -2138,14 +2169,14 @@
             }
           ],
           scales: {
-            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#18181B' } },
+            x: { grid: { display: false }, ticks: { font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 }, color: '#18181B', maxRotation: 0 } },
             y: {
               beginAtZero: true,
               max: 55,
-              title: { display: true, text: 'Engagement Rate (%)', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#0284C7' },
+              title: { display: !isMobile, text: 'Engagement Rate (%)', font: { family: 'Space Grotesk', weight: 'bold', size: 11 }, color: '#0284C7' },
               grid: { color: 'rgba(0,0,0,0.07)' },
               ticks: {
-                font: { family: 'Space Grotesk', weight: 'bold' },
+                font: { family: 'Space Grotesk', weight: 'bold', size: isMobile ? 10 : 11 },
                 color: '#3F3F46',
                 callback: (val) => val + '%'
               }
@@ -2177,10 +2208,11 @@
             legend: {
               position: 'top',
               labels: {
-                boxWidth: 14,
+                boxWidth: isMobile ? 10 : 14,
+                padding: isMobile ? 8 : 12,
                 font: {
                   family: 'Space Grotesk',
-                  size: 11,
+                  size: isMobile ? 10 : 11,
                   weight: 'bold'
                 },
                 color: '#18181B'
